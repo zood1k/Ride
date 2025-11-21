@@ -1,0 +1,45 @@
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "InfDailyRewardsGUI"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local popup = Instance.new("TextLabel")
+popup.Size = UDim2.new(0, 250, 0, 60)
+popup.Position = UDim2.new(0.5, -125, 0.2, -30)
+popup.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+popup.TextColor3 = Color3.fromRGB(255, 255, 255)
+popup.TextScaled = true
+popup.Text = "Made by ScriptDude999"
+popup.BorderSizePixel = 0
+popup.Parent = gui
+popup.BackgroundTransparency = 0
+
+task.spawn(function()
+	for i = 0, 1, 0.05 do
+		popup.BackgroundTransparency = i
+		popup.TextTransparency = i
+		task.wait(0.05)
+	end
+	popup:Destroy()
+end)
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 220, 0, 80)
+frame.Position = UDim2.new(0.5, -110, 0.5, -40)
+frame.Active = true
+frame.Draggable = true
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.Parent = gui
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(1, -20, 1, -20)
+button.Position = UDim2.new(0, 10, 0, 10)
+button.Text = "Inf Daily Rewards"
+button.TextScaled = true
+button.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+button.Parent = frame
+
+button.MouseButton1Click:Connect(function()
+	game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("ClaimDailyReward"):FireServer()
+end)
